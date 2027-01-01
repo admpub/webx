@@ -10,6 +10,8 @@ go build -tags "bindata official${BUILDTAGS}" -ldflags="-X main.BUILD_TIME=${NGI
 mkdir ${RELEASEDIR}/data
 mkdir ${RELEASEDIR}/data/logs
 cp -R ../data/ip2region ${RELEASEDIR}/data/ip2region
+mkdir -p "${RELEASEDIR}/data/sego"
+cp ../data/sego/dict.txt ../data/sego/stopwords.txt "${RELEASEDIR}/data/sego/" || exit 1
 
 
 mkdir ${RELEASEDIR}/config
